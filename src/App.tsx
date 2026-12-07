@@ -30,16 +30,16 @@ const workExperiences = [
     company: "안랩",
     role: "인사팀 인턴",
     period: "2026.06 - 재직중",
-    desc: ["경력직 채용 Full Cycle 운영 (다이렉트 소싱)", "Tableau 채용 데이터 분석 · 2026 대규모 공채 운영"],
+    desc: ["경력직 채용 Full Cycle 운영 (다이렉트 소싱)", "채용 데이터 관리 및 분석 · 2026 대규모 공채 운영"],
     projects: [
       {
         title: "경력직 채용 Full Cycle 운영 (다이렉트 소싱)",
         goal: "IT·보안·비즈니스 전 직군 다이렉트 소싱 및 현업 협업을 통한 채용 전 과정 운영",
         pillars: [
           {
-            title: "담당 직군 (20여 개 포지션)",
+            title: "담당 직군",
             items: [
-              "연구소: SW·웹·서버·클라우드 개발, ML·MLOps",
+              "연구소: SW·웹·서버 개발, ML·MLOps",
               "연구·컨설팅: 보안 분석, 디지털 포렌식, 보안컨설팅",
               "사업/Staff: 영업, 프리세일즈, 마케팅, HR"
             ]
@@ -76,11 +76,11 @@ const workExperiences = [
             title: "인재풀 관리 및 AI 효율화",
             items: [
               "전형별 반려·불합격 사유 데이터화, 인재풀 관리 및 향후 채용 연계",
-              "생성형 AI로 서류 검토 보조 도구를 직접 개발해 후보자당 1차 검토 시간을 10초 안팎으로 단축"
+              "생성형 AI로 서류 검토 보조 도구 개발 및 후보자당 1차 검토 시간 단축"
             ]
           }
         ],
-        summary: "채용 퍼널 가시화와 AI 기반 서류 스크리닝 자동화로 데이터 기반 의사결정 및 심사 생산성 극대화"
+        summary: "데이터 기반 의사결정 및 효율성 극대화"
       },
       {
         title: "2026 대규모 공채 운영 지원",
@@ -97,11 +97,11 @@ const workExperiences = [
             title: "채용박람회 및 설명회",
             items: [
               "채용박람회 채용담당자 참석 (회사 소개 및 직무 상담)",
-              "캐치카페 채용설명회 기획 및 현장 운영"
+              "캐치카페 채용설명회 기획 및 운영 지원"
             ]
           }
         ],
-        summary: "대규모 공채의 안정적 운영과 온·오프라인 채용 설명회·박람회 기획으로 예비 지원자 접점 확대"
+        image: "https://raw.githubusercontent.com/chaeeun-hyun/portfolio-261206/b666c929a064d7ec20b6ae306f6eb1e8c944324f/public/ahnlab_keyvisual.png",
       }
     ]
   },
@@ -109,7 +109,7 @@ const workExperiences = [
     company: "CJ올리브네트웍스",
     role: "인재채용팀 인턴",
     period: "2024.08 - 2024.12",
-    desc: ["신입 채용 프로세스 운영 지원", "채용 브랜딩 콘텐츠 및 행사 기획·실행"],
+    desc: ["2024 하반기 신입 채용 운영 지원", "채용 브랜딩 콘텐츠 및 행사 기획·실행"],
     images: [
       "https://github.com/chaeeun-hyun/portfolio/raw/cdb1ba43b16dca275f205611982c192b9feb8920/%EA%B5%90%EC%9C%A1.webp",
       "https://github.com/chaeeun-hyun/portfolio/raw/cdb1ba43b16dca275f205611982c192b9feb8920/%EB%B3%B5%EB%A6%AC%ED%9B%84%EC%83%9D.webp",
@@ -334,6 +334,28 @@ export default function App() {
                           </div>
                         )}
                         
+                        {(project as any).image && (
+                          <div className="flex flex-col items-center">
+                            <div
+                              onClick={() => {
+                                setZoomedImageUrl((project as any).image);
+                                setIsImageZoomed(true);
+                              }}
+                              className="relative group cursor-zoom-in rounded-2xl overflow-hidden border border-zinc-100 shadow-sm w-full max-w-[260px] mx-auto"
+                            >
+                              <img
+                                src={(project as any).image}
+                                alt={project.title}
+                                className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                                referrerPolicy="no-referrer"
+                              />
+                              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+                                <Sparkles className="w-5 h-5 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
+                              </div>
+                            </div>
+                          </div>
+                        )}
+
                         <div className="space-y-4">
                           <h4 className="text-2xl font-bold text-zinc-900">{project.title}</h4>
                           {project.goal && (
@@ -466,7 +488,7 @@ export default function App() {
                   <span className="text-sm font-bold text-zinc-400 uppercase tracking-[0.3em]">TA & HR Partner</span>
                 </div>
                 <div className="flex gap-2">
-                  {["People", "HRM", "Recruiting"].map(tag => (
+                  {["HRM", "DIRECT SOURCING", "RECRUITING"].map(tag => (
                     <span key={tag} className="px-4 py-1.5 bg-white border border-zinc-100 rounded-full text-[10px] font-bold uppercase tracking-widest text-zinc-500">
                       {tag}
                     </span>
@@ -485,14 +507,14 @@ export default function App() {
                 
                 <div className="max-w-3xl py-10 border-y border-zinc-100">
                   <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 mb-6 font-display">
-                    조직의 인재 밀도를 높이며 함께 성장하는 HR 비즈니스 파트너
+                    IT 기업 신입·경력 채용 Full Cycle을 직접 운영해온 채용 담당자
                   </h2>
                   <div className="space-y-2">
                     <p className="text-lg text-zinc-500 leading-relaxed font-medium">
-                      AI로 반복 업무를 줄이고, 사람과 조직의 연결에 집중합니다.
+                      후보자를 직접 찾아 만나고, 하이어링 매니저와 필요한 인재의 기준을 함께 정의합니다.
                     </p>
                     <p className="text-lg text-zinc-500 leading-relaxed font-medium">
-                      고밀도 조직으로 비즈니스의 성장을 이끄는 <span className="text-zinc-900">High-Touch HR 파트너</span>입니다.
+                      채용 데이터로 병목을 진단하고, AI 도구로 반복 업무를 줄여 더 중요한 일에 집중합니다.
                     </p>
                   </div>
                 </div>
@@ -643,7 +665,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-20">
             <div>
-              <h2 className="text-5xl md:text-7xl font-bold mb-8 tracking-tighter">Let's <span className="text-accent">grow</span> <br />together.</h2>
+              <h2 className="text-5xl md:text-7xl font-bold mb-8 tracking-tighter">Let's <span className="text-accent">build</span> <br />together.</h2>
               <p className="text-xl text-zinc-400 max-w-md font-medium">
                 성장과 도전의 기회를 기다립니다. <br />
                 언제든 편하게 연락주세요.
