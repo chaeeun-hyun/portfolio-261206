@@ -665,7 +665,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-20">
             <div>
-              <h2 className="text-5xl md:text-7xl font-bold mb-8 tracking-tighter">Let's <span className="text-accent">build</span> <br />together.</h2>
+              <h2 className="text-5xl md:text-7xl font-bold mb-8 tracking-tighter">Let's <span className="text-accent">grow</span> <br />together.</h2>
               <p className="text-xl text-zinc-400 max-w-md font-medium">
                 성장과 도전의 기회를 기다립니다. <br />
                 언제든 편하게 연락주세요.
